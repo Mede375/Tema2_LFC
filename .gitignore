@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build (aici ajung și clasele generate de Antlr4BuildTasks)
+[Bb]in/
+[Oo]bj/
+
+# Generate de extensia ANTLR din VS Code
+.antlr/
+*.interp
+*.tokens
+*Lexer.cs
+*Parser.cs
+*BaseVisitor.cs

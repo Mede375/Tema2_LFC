@@ -1,0 +1,3 @@
+grammar GrammarName;
+
+INT: 'int';
