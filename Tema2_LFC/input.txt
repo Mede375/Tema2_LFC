@@ -1,1 +1,2 @@
-int
+int integer x_1 double PI 3.14 42 6.03E-10
+string "salut" return main
