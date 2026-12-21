@@ -21,12 +21,9 @@ tokens.Fill();
 var errors = new ErrorList();
 LexicalChecker.Check(tokens.GetTokens(), errors);
 
-Console.WriteLine("=== Tokeni ===");
-foreach (IToken t in tokens.GetTokens())
-{
-    string name = lexer.Vocabulary.GetSymbolicName(t.Type);
-    Console.WriteLine($"<{name}, {t.Text}, {t.Line}>");
-}
+const string TokensFile = "tokens.txt";
+TokenListWriter.Write(tokens.GetTokens(), lexer.Vocabulary, TokensFile);
+Console.WriteLine($"Lista de tokeni: {TokensFile}");
 
 errors.WriteToFile(ErrorsFile);
 Console.WriteLine(errors.HasErrors

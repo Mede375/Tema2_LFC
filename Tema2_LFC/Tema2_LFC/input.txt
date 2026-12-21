@@ -1,7 +1,1 @@
-int a = 5; @
-string s = "neinchis;
-string t = "pe doua
-randuri";
-int b = 3 # 2;
-/* comentariu neinchis
-int c;
+int x = 5;
