@@ -71,4 +71,9 @@ SEMI   : ';' ;
 // Spații albe și comentarii (LFC-4)
 WS            : [ \t\r\n]+ -> skip ;
 LINE_COMMENT  : '//' ~[\r\n]* -> skip ;
-BLOCK_COMMENT : '/*' .*? '*/' -> skip ;
+BLOCK_COMMENT : '/*' .*? '*/' -> skip;
+
+// ===== Erori lexicale (OBLIGATORIU la final) =====
+UNCLOSED_STRING  : '"' ( '\\' ~[\r\n] | ~["\\\r\n] )* -> channel(HIDDEN) ;
+UNCLOSED_COMMENT : '/*' ( ~[*] | '*'+ ~[*/] )* '*'* -> channel(HIDDEN) ;
+ERROR_CHAR       : . -> channel(HIDDEN) ;

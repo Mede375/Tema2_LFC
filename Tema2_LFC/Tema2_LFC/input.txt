@@ -1,7 +1,7 @@
-// comentariu pe un rând
-a += b++; /* comentariu
-pe trei
-rânduri */ x = (y - 1) * 2 % 3;
-if (a <= b && !c || d != e) { --i; }
-f(a, b) >= 0 == 1 > 0 < 2;
-c -= 1; d *= 2; e /= 3; g %= 4; h = h / 2;
+int a = 5; @
+string s = "neinchis;
+string t = "pe doua
+randuri";
+int b = 3 # 2;
+/* comentariu neinchis
+int c;
