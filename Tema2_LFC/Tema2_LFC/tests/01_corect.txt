@@ -1,0 +1,32 @@
+// Așteptat: nicio eroare
+const double PI = 3.14;
+int counter = 0;
+string greeting = "salut";
+float ratio;
+
+int factorial(int n) {
+    if (n <= 1)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+void loops(int limit, double step) {
+    int i;
+    for (i = 0; i < limit; i++) {
+        while (counter < 10 && !(i == 3) || limit != 0) {
+            counter += 2;
+            if (counter % 3 == 0) {
+                --counter;
+            }
+        }
+    }
+    for (int j = 0; j < limit; j += 1) ;
+    for (;;) { return; }
+}
+
+int main() {
+    int result = factorial(5) + 2 * (3 - 1);
+    loops(result, -PI);
+    return 0;
+}

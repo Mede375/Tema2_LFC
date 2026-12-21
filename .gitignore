@@ -14,3 +14,9 @@
 *Lexer.cs
 *Parser.cs
 *BaseVisitor.cs
+
+# Rezultate generate la rulare
+tokens.txt
+errors.txt
+globals.txt
+functions.txt

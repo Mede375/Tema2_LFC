@@ -6,6 +6,7 @@ public class ErrorList
 
     public int Count => _errors.Count;
     public bool HasErrors => _errors.Count > 0;
+    public IEnumerable<CompilerError> All => _errors.OrderBy(e => e.Line);
 
     public void Add(ErrorKind kind, int line, string message)
     {
@@ -14,8 +15,7 @@ public class ErrorList
 
     public void WriteToFile(string path)
     {
-        var lines = _errors
-            .OrderBy(e => e.Line)
+        var lines = All
             .Select(e => e.ToString())
             .ToList();
 

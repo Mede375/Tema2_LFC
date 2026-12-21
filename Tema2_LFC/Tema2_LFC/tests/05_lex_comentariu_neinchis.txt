@@ -1,0 +1,4 @@
+// Așteptat: eroare lexicală pe linia 3
+int a;
+/* comentariu neinchis
+int b;

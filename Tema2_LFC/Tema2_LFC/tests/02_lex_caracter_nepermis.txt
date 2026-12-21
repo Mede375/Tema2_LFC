@@ -1,0 +1,3 @@
+// Așteptat: 2 erori lexicale (liniile 2 și 3)
+int a = 5; @
+int b = 3; #

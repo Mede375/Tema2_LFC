@@ -1,0 +1,4 @@
+// Așteptat: nicio eroare
+/* doar
+   comentarii */
+// nimic altceva

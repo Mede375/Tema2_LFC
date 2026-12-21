@@ -1,0 +1,4 @@
+// Așteptat: eroare sintactică, expresie incompletă
+int f() {
+    x = 1 + ;
+}

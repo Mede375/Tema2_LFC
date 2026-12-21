@@ -1,0 +1,2 @@
+// Așteptat: eroare lexicală pe linia 2, plus eroarea sintactică pe care o produce
+string s = "neinchis;

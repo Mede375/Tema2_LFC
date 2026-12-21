@@ -1,0 +1,4 @@
+// Așteptat: eroare sintactică, lipsește )
+int f() {
+    x = (1 + 2;
+}

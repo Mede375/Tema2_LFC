@@ -1,0 +1,3 @@
+// Așteptat: erori lexicale pe liniile 2 și 3, plus eroarea sintactică pe care o produc
+string t = "pe doua
+randuri";
