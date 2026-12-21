@@ -4,6 +4,7 @@ using Tema2_LFC;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 const string InputFile = "input.txt";
+const string TokensFile = "tokens.txt";
 const string ErrorsFile = "errors.txt";
 
 if (!File.Exists(InputFile))
@@ -13,26 +14,30 @@ if (!File.Exists(InputFile))
 }
 
 string source = File.ReadAllText(InputFile);
+var errors = new ErrorList();
 
+// 1. Analiza lexicală
 var lexer = new MiniLangLexer(new AntlrInputStream(source));
+lexer.RemoveErrorListeners();
 var tokens = new CommonTokenStream(lexer);
 tokens.Fill();
 
-var errors = new ErrorList();
 LexicalChecker.Check(tokens.GetTokens(), errors);
-
-const string TokensFile = "tokens.txt";
 TokenListWriter.Write(tokens.GetTokens(), lexer.Vocabulary, TokensFile);
-Console.WriteLine($"Lista de tokeni: {TokensFile}");
 
+// 2. Analiza sintactică
+var parser = new MiniLangParser(tokens);
+parser.RemoveErrorListeners();
+parser.AddErrorListener(new SyntaxErrorListener(errors));
+var tree = parser.program();
+
+// 3. Analiza semantică: etapa 2 (Persoana 2)
+// Rulează doar dacă parser.NumberOfSyntaxErrors == 0.
+// Primește `tree` și adaugă erorile în aceeași listă `errors`.
+
+// 4. Rezultate
 errors.WriteToFile(ErrorsFile);
+Console.WriteLine($"Lista de tokeni: {TokensFile}");
 Console.WriteLine(errors.HasErrors
     ? $"{errors.Count} erori. Vezi {ErrorsFile}."
     : "Nicio eroare.");
-
-var parser = new MiniLangParser(tokens);
-var tree = parser.program();
-
-Console.WriteLine("=== Arbore sintactic ===");
-Console.WriteLine(tree.ToStringTree(parser));
-Console.WriteLine($"Erori sintactice: {parser.NumberOfSyntaxErrors}");
