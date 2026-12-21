@@ -1,7 +1,88 @@
 grammar MiniLang;
 
 // ===== Reguli de parser =====
-program : EOF ;
+
+program
+    : ( varDecl SEMI | functionDecl )* EOF
+    ;
+
+// --- Declarații (LFC-7) ---
+varDecl
+    : CONST? type ID ( ASSIGN expr )?
+    ;
+
+type
+    : INT | FLOAT | DOUBLE | STRING
+    ;
+
+returnType
+    : type | VOID
+    ;
+
+functionDecl
+    : returnType ID LPAREN paramList? RPAREN block
+    ;
+
+paramList
+    : param ( COMMA param )*
+    ;
+
+param
+    : type ID
+    ;
+
+// --- Instrucțiuni (LFC-8) ---
+block
+    : LBRACE statement* RBRACE
+    ;
+
+statement
+    : varDecl SEMI                                                        # VarDeclStmt
+    | assignment SEMI                                                     # AssignStmt
+    | expr SEMI                                                           # ExprStmt
+    | IF LPAREN expr RPAREN statement ( ELSE statement )?                 # IfStmt
+    | WHILE LPAREN expr RPAREN statement                                  # WhileStmt
+    | FOR LPAREN forInit? SEMI expr? SEMI forUpdate? RPAREN statement     # ForStmt
+    | RETURN expr? SEMI                                                   # ReturnStmt
+    | block                                                               # BlockStmt
+    | SEMI                                                                # EmptyStmt
+    ;
+
+assignment
+    : ID op=( ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN
+            | MUL_ASSIGN | DIV_ASSIGN | MOD_ASSIGN ) expr
+    ;
+
+forInit
+    : varDecl | assignment | expr
+    ;
+
+forUpdate
+    : assignment | expr
+    ;
+
+// --- Expresii (LFC-9), prioritatea scade de sus în jos ---
+expr
+    : LPAREN expr RPAREN                        # ParenExpr
+    | ID LPAREN argList? RPAREN                 # CallExpr
+    | ID op=( INC | DEC )                       # PostfixExpr
+    | op=( INC | DEC ) ID                       # PrefixExpr
+    | op=( NOT | MINUS ) expr                   # UnaryExpr
+    | expr op=( MUL | DIV | MOD ) expr          # MulExpr
+    | expr op=( PLUS | MINUS ) expr             # AddExpr
+    | expr op=( LT | GT | LE | GE ) expr        # RelExpr
+    | expr op=( EQ | NEQ ) expr                 # EqExpr
+    | expr AND expr                             # AndExpr
+    | expr OR expr                              # OrExpr
+    | INT_LIT                                   # IntExpr
+    | REAL_LIT                                  # RealExpr
+    | STRING_LIT                                # StringExpr
+    | ID                                        # IdExpr
+    ;
+
+argList
+    : expr ( COMMA expr )*
+    ;
 
 // ===== Reguli de lexer =====
 

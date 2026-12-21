@@ -29,3 +29,10 @@ errors.WriteToFile(ErrorsFile);
 Console.WriteLine(errors.HasErrors
     ? $"{errors.Count} erori. Vezi {ErrorsFile}."
     : "Nicio eroare.");
+
+var parser = new MiniLangParser(tokens);
+var tree = parser.program();
+
+Console.WriteLine("=== Arbore sintactic ===");
+Console.WriteLine(tree.ToStringTree(parser));
+Console.WriteLine($"Erori sintactice: {parser.NumberOfSyntaxErrors}");
